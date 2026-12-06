@@ -202,7 +202,7 @@ function row(e, o={}){
   const range = e.endDate && e.endDate !== e.date ? `${fmtShort(e.date)} → ${fmtShort(e.endDate)}` : "";
   const hood = e.neighborhood && norm(e.neighborhood) !== "rio" ? e.neighborhood : "";
   const meta = [o.range ? range : "", e.time, e.venue, hood].filter(Boolean).map(esc).join(" · ");
-  const d = parse(e.date), we = d.getDay()===0 || d.getDay()===6;
+  const d = parse(o.at || e.date), we = d.getDay()===0 || d.getDay()===6;
   const dcol = o.dow ? `<div class="d${we?" we":""}"><b>${pad(d.getDate())}</b>${DOWL[d.getDay()]}</div>` : "";
   const info = [`<span class="cat" style="--cc:var(${c.v})">${c.n}</span>`, e.price ? esc(e.price) : ""].filter(Boolean).join(" · ");
   const safeUrl = /^https?:\/\//i.test(e.url||"") ? e.url : "";
@@ -254,7 +254,7 @@ function renderList(){
   for(const {e,k} of list){
     const g = gk(k);
     if(g !== cur){ if(cur) html += `</div>`; html += `<div class="whead">${lbl(g)}</div><div class="agenda">`; cur = g; }
-    html += row(e, {dow:true, range:true});
+    html += row(e, {dow:true, range:true, at:k});
   }
   $("listView").innerHTML = html + `</div>`;
 }
