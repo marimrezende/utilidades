@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utilidades da Mari</title>
+<style>
+:root{--bg:#f3f6f6;--ink:#132326;--muted:#5b6e71;--line:#d7e1e2;--sea:#0d7a72;--surface:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1617;--ink:#e3eeee;--muted:#93a8aa;--line:#24393b;--sea:#4fd1c0;--surface:#132224;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;padding:32px max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto;display:grid;gap:16px}
+h1{font-size:2rem;margin:0;letter-spacing:-.02em}
+p{margin:0;color:var(--muted)}
+a.card{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--sea)}
+a.card b{font-size:1.1rem;color:var(--sea)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Utilidades</h1>
+  <p>Pequenas ferramentas, sempre à mão.</p>
+  <a class="card" href="calendario/"><b>Radar Cultural Rio</b><span>Shows, teatro, exposições, feiras e grandes musicais. Atualizado todo domingo.</span></a>
+</main>
+</body>
+</html>

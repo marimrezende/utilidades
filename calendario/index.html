@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Cultural Rio</title>
+<meta name="description" content="Shows, teatro, exposições, feiras e musicais no Rio (e grandes musicais em SP), atualizado toda semana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same visual language as the Radar da Mari panel: sea-green on pale grey, Copacabana wave under the title. */
+:root{
+  --bg:#f3f6f6; --surface:#fff; --ink:#132326; --muted:#5b6e71; --line:#d7e1e2; --sea:#0d7a72; --sea-soft:#d9efec;
+  --c-show:#c2410c; --c-teatro:#9d174d; --c-expo:#6d28d9; --c-feira:#a16207; --c-cinema:#1d4ed8; --c-anime:#db2777;
+  --c-manga:#be123c; --c-jogos:#15803d; --c-livros:#0e7490;
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --r:10px; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1617; --surface:#132224; --ink:#e3eeee; --muted:#93a8aa; --line:#24393b; --sea:#4fd1c0; --sea-soft:#163a37;
+  --c-show:#fb923c; --c-teatro:#f472b6; --c-expo:#a78bfa; --c-feira:#facc15; --c-cinema:#60a5fa; --c-anime:#f9a8d4;
+  --c-manga:#fb7185; --c-jogos:#4ade80; --c-livros:#22d3ee; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding-block:24px 48px;display:grid;gap:18px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+a{color:var(--sea)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header h1{font-size:clamp(1.9rem,6vw,2.6rem);letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--muted)}
+.wave{display:block;width:100%;height:14px;margin-top:12px;color:var(--ink);opacity:.85}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 14px;font-weight:600;font-size:.9rem;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem;min-height:38px}
+.pill[aria-expanded="true"]{border-color:var(--ink)}
+.fpanel{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.chips button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.chips button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.status{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:var(--r)}
+
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calhead h2{font-size:1.45rem}
+.calnav{display:flex;gap:6px}
+.calnav button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 12px;font-weight:700;min-height:38px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:.72rem;text-align:center;color:var(--muted);font-weight:700;text-transform:uppercase}
+.dow.we{color:var(--sea)}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:56px;padding:5px;display:flex;flex-direction:column;gap:4px;text-align:left;overflow:hidden}
+.day.we{background:color-mix(in srgb,var(--sea-soft) 55%,var(--surface))}
+.day.out{opacity:.35}
+.day .n{font-family:var(--mono);font-size:.8rem}
+.day.today .n{background:var(--sea);color:var(--bg);border-radius:4px;padding:0 4px;width:max-content}
+.day[aria-pressed="true"]{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.dots span{font-size:.65rem;color:var(--muted);line-height:7px}
+.tt{display:none}
+@media (min-width:760px){
+  .day{min-height:92px}.dots{display:none}
+  .tt{display:grid;gap:2px;font-size:.72rem;line-height:1.25}
+  .tt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tt span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cc);margin-right:4px;vertical-align:1px}
+  .tt em{font-style:normal;color:var(--muted)}
+}
+
+.agenda{display:grid;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ev.nod{grid-template-columns:1fr}
+.ev .d{font-family:var(--mono);font-size:.8rem;color:var(--muted);line-height:1.3}
+.ev .d b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.ev .d.we b{color:var(--sea)}
+.ev.past{opacity:.55}
+.tline{display:flex;gap:8px;align-items:baseline;background:none;border:0;padding:0;text-align:left;width:100%}
+.tline i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cc);transform:translateY(-1px)}
+.tline .t{font-weight:700;line-height:1.3}
+.tline[aria-expanded="true"] .t{text-decoration:underline;text-underline-offset:3px}
+.meta{color:var(--muted);font-size:.9rem;padding-left:16px}
+.xtra{display:grid;gap:4px;padding-left:16px;margin-top:2px;font-size:.92rem}
+.xtra .meta{padding-left:0}
+.cat{font-weight:700;color:var(--cc)}
+.st{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 7px;border-radius:999px;border:1px solid currentColor;margin-left:6px;white-space:nowrap}
+.st.esgotando{color:var(--c-show)}.st.cancelado{color:var(--c-manga)}.st.adiado{color:var(--c-feira)}.st.ultimos{color:var(--c-teatro)}.st.boato{color:var(--muted)}
+.whead{font-family:var(--display);font-size:1.1rem;font-weight:700;margin:18px 0 4px}
+.whead:first-child{margin-top:0}
+.linkbtn{justify-self:start;background:none;border:0;padding:0;color:var(--sea);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sec{display:grid;gap:10px}
+footer{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Radar Cultural Rio</h1>
+  <p id="sub">Shows, teatro, exposições, feiras e grandes musicais. Atualizado todo domingo.</p>
+  <svg class="wave" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q12.5 0 25 7 T50 7 T75 7 T100 7 T125 7 T150 7 T175 7 T200 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+</header>
+
+<div class="calhead">
+  <h2 id="title">Próximas semanas</h2>
+  <div class="calnav" id="calnav" hidden><button id="prevM" aria-label="Mês anterior">‹</button><button id="todayM">Hoje</button><button id="nextM" aria-label="Próximo mês">›</button></div>
+</div>
+
+<div class="ctrl">
+  <div class="seg" role="group" aria-label="Visualização"><button id="vLista" aria-pressed="true">Lista</button><button id="vMes" aria-pressed="false">Mês</button></div>
+  <button class="pill" id="fTog" aria-expanded="false" aria-controls="fPanel">Filtros<span id="fCount"></span></button>
+</div>
+<div class="fpanel" id="fPanel" hidden>
+  <div class="label">Onde</div><div class="chips" id="regF"></div>
+  <div class="label">O quê</div><div class="chips" id="grpF"></div>
+</div>
+
+<div id="listView"><div class="status">Carregando a agenda…</div></div>
+
+<div id="monthView" hidden>
+  <div class="grid" id="dows"></div>
+  <div class="grid" id="cal" style="margin-top:4px"></div>
+  <div class="sec" style="margin-top:20px">
+    <div class="label" id="dayTitle"></div>
+    <div class="agenda" id="dayList"></div>
+  </div>
+</div>
+
+<div class="sec" id="seasonBox" hidden>
+  <div class="label" id="seasonLabel"></div>
+  <div class="agenda" id="seasonList"></div>
+  <button class="linkbtn" id="seasonMore"></button>
+</div>
+
+<footer id="foot">Toque num evento pra ver preço, observações e o link.</footer>
+</div>
+
+<script>
+{
+const CATS = {
+  show:{n:"Show",v:"--c-show"}, teatro:{n:"Teatro",v:"--c-teatro"}, exposicao:{n:"Exposição",v:"--c-expo"},
+  feira:{n:"Feira / evento",v:"--c-feira"}, cinema:{n:"Cinema",v:"--c-cinema"}, anime:{n:"Anime",v:"--c-anime"},
+  manga:{n:"Mangá",v:"--c-manga"}, jogos:{n:"Jogos",v:"--c-jogos"}, livros:{n:"Livros",v:"--c-livros"}
+};
+const GROUPS = {
+  palco:{n:"Palco",cats:["show","teatro"],v:"--c-teatro"}, expo:{n:"Exposições",cats:["exposicao"],v:"--c-expo"},
+  rua:{n:"Feiras e rua",cats:["feira"],v:"--c-feira"}, telas:{n:"Telas",cats:["cinema","anime","manga","jogos","livros"],v:"--c-cinema"}
+};
+const REGIONS = {barra:"Barra e arredores", zs:"Zona Sul", centro:"Centro", outros:"Outros bairros", sp:"São Paulo", nenhum:"Sem local"};
+const STATUS = {esgotando:"quase esgotado", cancelado:"cancelado", boato:"data a confirmar", adiado:"adiado", ultimos:"últimos dias"};
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DOWL = ["dom","seg","ter","qua","qui","sex","sáb"];
+const R_BARRA = ["barra","recreio","jacarepagua","itanhanga","vargem","camorim","curicica","riocentro","farmasi","qualistage","cidade das artes"];
+const R_ZS = ["copacabana","ipanema","leblon","botafogo","flamengo","gavea","jardim botanico","lagoa","urca","laranjeiras","humaita","leme","catete","gloria","cosme velho","sao conrado","vidigal"];
+const R_CENTRO = ["centro","lapa","saude","gamboa","santo cristo","maua","cidade nova","santa teresa","portuaria"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const fmtShort = s => { const d = parse(s); return pad(d.getDate())+"/"+pad(d.getMonth()+1); };
+const fmtLong = s => parse(s).toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"});
+const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const TODAY = iso(new Date());
+const validDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+function region(e){
+  const n = norm(e.neighborhood), v = norm(e.venue);
+  if(/sao paulo|(^|\W)sp($|\W)/.test(n)) return "sp";
+  if(R_BARRA.some(k => (n+" | "+v).includes(k))) return "barra";
+  if(R_ZS.some(k => n.includes(k))) return "zs";
+  if(R_CENTRO.some(k => n.includes(k))) return "centro";
+  if(n && n!=="rio" && n!=="rio de janeiro") return "outros";
+  return "nenhum";
+}
+const grpOf = c => Object.keys(GROUPS).find(g => GROUPS[g].cats.includes(c)) || "rua";
+const endOf = e => e.endDate && e.endDate > e.date ? e.endDate : e.date;
+const isSeason = e => e.endDate && (parse(e.endDate) - parse(e.date)) / 864e5 > 7;
+const cv = e => (CATS[e.category]||CATS.feira).v;
+
+let events = [], loaded = false;
+let view = "lista", seasonAll = false;
+let grpOn = {palco:true, expo:true, rua:true, telas:true};
+let regOn = {barra:true, zs:true, centro:true, outros:true, sp:true, nenhum:true};
+let curMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+let selDay = TODAY;
+const expanded = new Set();
+try{ const s = JSON.parse(localStorage.getItem("radar-gh")||"null"); if(s){ Object.assign(grpOn, s.grp||{}); Object.assign(regOn, s.reg||{}); view = s.view==="mes" ? "mes" : "lista"; } }catch(e){}
+const save = () => { try{ localStorage.setItem("radar-gh", JSON.stringify({grp:grpOn, reg:regOn, view})); }catch(e){} };
+const visible = e => grpOn[grpOf(e.category)] !== false && regOn[region(e)] !== false;
+
+function row(e, o={}){
+  const c = CATS[e.category] || CATS.feira, open = expanded.has(e.id);
+  const st = e.status && STATUS[e.status] ? `<span class="st ${esc(e.status)}">${STATUS[e.status]}</span>` : "";
+  const range = e.endDate && e.endDate !== e.date ? `${fmtShort(e.date)} → ${fmtShort(e.endDate)}` : "";
+  const hood = e.neighborhood && norm(e.neighborhood) !== "rio" ? e.neighborhood : "";
+  const meta = [o.range ? range : "", e.time, e.venue, hood].filter(Boolean).map(esc).join(" · ");
+  const d = parse(e.date), we = d.getDay()===0 || d.getDay()===6;
+  const dcol = o.dow ? `<div class="d${we?" we":""}"><b>${pad(d.getDate())}</b>${DOWL[d.getDay()]}</div>` : "";
+  const info = [`<span class="cat" style="--cc:var(${c.v})">${c.n}</span>`, e.price ? esc(e.price) : ""].filter(Boolean).join(" · ");
+  const safeUrl = /^https?:\/\//i.test(e.url||"") ? e.url : "";
+  return `<div class="ev${o.dow?"":" nod"}${endOf(e)<TODAY?" past":""}">${dcol}
+    <div>
+      <button class="tline" data-x="${esc(e.id)}" aria-expanded="${open}"><i style="--cc:var(${c.v})"></i><span class="t">${esc(e.title)}</span></button>
+      ${meta||st ? `<div class="meta">${meta}${st}</div>` : ""}
+      <div class="xtra"${open?"":" hidden"}>
+        <div class="meta">${info}</div>
+        ${e.note ? `<div>${esc(e.note)}</div>` : ""}
+        ${safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener">Abrir página do evento</a>` : ""}
+      </div>
+    </div></div>`;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-x]"); if(!b) return;
+  const id = b.dataset.x, open = !expanded.has(id);
+  if(open) expanded.add(id); else expanded.delete(id);
+  b.setAttribute("aria-expanded", open);
+  const x = b.parentElement.querySelector(".xtra"); if(x) x.hidden = !open;
+});
+
+/* controls */
+$("grpF").innerHTML = Object.entries(GROUPS).map(([k,g]) => `<button data-g="${k}" aria-pressed="${grpOn[k]}" style="--cc:var(${g.v})">${g.n}</button>`).join("");
+$("regF").innerHTML = Object.entries(REGIONS).map(([k,n]) => `<button data-r="${k}" aria-pressed="${regOn[k]}" style="--cc:var(--sea)">${n}</button>`).join("");
+$("grpF").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const k = b.dataset.g; grpOn[k] = !grpOn[k]; b.setAttribute("aria-pressed", grpOn[k]); save(); render(); });
+$("regF").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const k = b.dataset.r; regOn[k] = !regOn[k]; b.setAttribute("aria-pressed", regOn[k]); save(); render(); });
+$("fTog").onclick = () => { const p = $("fPanel"); p.hidden = !p.hidden; $("fTog").setAttribute("aria-expanded", !p.hidden); };
+$("vLista").onclick = () => { view = "lista"; save(); render(); };
+$("vMes").onclick = () => { view = "mes"; save(); render(); };
+$("prevM").onclick = () => { curMonth = new Date(curMonth.getFullYear(), curMonth.getMonth()-1, 1); render(); };
+$("nextM").onclick = () => { curMonth = new Date(curMonth.getFullYear(), curMonth.getMonth()+1, 1); render(); };
+$("todayM").onclick = () => { const d = new Date(); curMonth = new Date(d.getFullYear(), d.getMonth(), 1); selDay = TODAY; render(); };
+$("cal").addEventListener("click", e => { const b = e.target.closest(".day"); if(!b) return; selDay = b.dataset.d; render(); });
+$("seasonMore").onclick = () => { seasonAll = !seasonAll; render(); };
+$("dows").innerHTML = ["D","S","T","Q","Q","S","S"].map((d,i) => `<div class="dow${i===0||i===6?" we":""}">${d}</div>`).join("");
+
+/* list */
+const weekStart = s => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return iso(d); };
+function renderList(){
+  const until = addDays(TODAY, 42), ws0 = weekStart(TODAY), sat0 = addDays(ws0,5), sun0 = addDays(ws0,6);
+  const list = events.filter(e => visible(e) && !isSeason(e) && endOf(e) >= TODAY && e.date <= until)
+    .map(e => ({e, k: e.date < TODAY ? TODAY : e.date}))
+    .sort((a,b) => a.k.localeCompare(b.k) || (a.e.time||"").localeCompare(b.e.time||""));
+  if(!list.length){ $("listView").innerHTML = `<div class="status">${loaded ? "Nada nas próximas 6 semanas com esses filtros." : "Carregando a agenda…"}</div>`; return; }
+  const gk = k => (k >= sat0 && k <= sun0) ? "fds" : weekStart(k);
+  const lbl = g => g==="fds" ? "Este fim de semana" : g===ws0 ? "Esta semana" : g===addDays(ws0,7) ? "Próxima semana" : "Semana de " + fmtShort(g);
+  let html = "", cur = "";
+  for(const {e,k} of list){
+    const g = gk(k);
+    if(g !== cur){ if(cur) html += `</div>`; html += `<div class="whead">${lbl(g)}</div><div class="agenda">`; cur = g; }
+    html += row(e, {dow:true, range:true});
+  }
+  $("listView").innerHTML = html + `</div>`;
+}
+
+/* month */
+const eventsOn = day => events.filter(e => visible(e) && (isSeason(e) ? (e.date===day || e.endDate===day) : (e.date <= day && endOf(e) >= day)));
+function renderMonth(){
+  const mn = MESES[curMonth.getMonth()];
+  $("title").textContent = mn[0].toUpperCase() + mn.slice(1) + " " + curMonth.getFullYear();
+  const start = new Date(curMonth); start.setDate(1 - start.getDay());
+  let html = "";
+  for(let i = 0; i < 42; i++){
+    const d = new Date(start); d.setDate(start.getDate()+i); const s = iso(d);
+    if(i === 35 && d.getMonth() !== curMonth.getMonth()) break;
+    const evs = eventsOn(s), we = d.getDay()===0 || d.getDay()===6;
+    const dots = evs.slice(0,6).map(e => `<i style="--cc:var(${cv(e)})"></i>`).join("") + (evs.length>6 ? `<span>+${evs.length-6}</span>` : "");
+    const tt = evs.slice(0,2).map(e => `<span style="--cc:var(${cv(e)})">${esc(e.title)}</span>`).join("") + (evs.length>2 ? `<em>+${evs.length-2}</em>` : "");
+    html += `<button class="day${d.getMonth()!==curMonth.getMonth()?" out":""}${s===TODAY?" today":""}${we?" we":""}" data-d="${s}" aria-pressed="${s===selDay}" aria-label="${fmtLong(s)}, ${evs.length} eventos"><span class="n">${d.getDate()}</span><span class="dots">${dots}</span><span class="tt">${tt}</span></button>`;
+  }
+  $("cal").innerHTML = html;
+  $("dayTitle").textContent = fmtLong(selDay);
+  const dl = eventsOn(selDay).sort((a,b) => (a.time||"").localeCompare(b.time||""));
+  $("dayList").innerHTML = dl.length ? dl.map(e => row(e, {range:true})).join("") : `<div class="status">${loaded ? "Nada neste dia." : "Carregando…"}</div>`;
+}
+
+/* seasons */
+function renderSeasons(){
+  let ss = events.filter(e => isSeason(e) && visible(e) && e.endDate >= TODAY);
+  if(view === "mes"){ const mS = iso(curMonth), mE = iso(new Date(curMonth.getFullYear(), curMonth.getMonth()+1, 0)); ss = ss.filter(e => e.date <= mE && e.endDate >= mS); }
+  ss.sort((a,b) => a.endDate.localeCompare(b.endDate));
+  const soon = ss.filter(e => e.endDate <= addDays(TODAY,14)), shown = seasonAll ? ss : soon;
+  $("seasonBox").hidden = !ss.length;
+  $("seasonLabel").textContent = seasonAll ? "Em cartaz" : "Em cartaz · terminando em até 2 semanas";
+  $("seasonList").innerHTML = shown.length ? shown.map(e => row(e, {range:true})).join("") : `<div class="status">Nada terminando nas próximas 2 semanas.</div>`;
+  $("seasonMore").hidden = !seasonAll && ss.length === soon.length;
+  $("seasonMore").textContent = seasonAll ? "Mostrar só o que está terminando" : `Ver tudo em cartaz (${ss.length})`;
+}
+
+function render(){
+  $("vLista").setAttribute("aria-pressed", view==="lista"); $("vMes").setAttribute("aria-pressed", view==="mes");
+  const off = Object.values(grpOn).filter(v=>!v).length + Object.values(regOn).filter(v=>!v).length;
+  $("fCount").textContent = off ? ` · ${off} oculto${off>1?"s":""}` : "";
+  $("listView").hidden = view!=="lista"; $("monthView").hidden = view!=="mes"; $("calnav").hidden = view!=="mes";
+  if(view === "lista"){ $("title").textContent = "Próximas semanas"; renderList(); } else renderMonth();
+  renderSeasons();
+}
+
+render();
+fetch("events.json?v=" + Date.now(), {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    const list = Array.isArray(data) ? data : (data.events || []);
+    events = list.filter(e => e && typeof e.title === "string" && validDate(e.date) && CATS[e.category] && (!e.endDate || validDate(e.endDate)))
+      .map(e => ({...e, id: String(e.id || e.date + "-" + e.title)}));
+    loaded = true;
+    if(data.updated && validDate(data.updated)) $("sub").textContent = `Shows, teatro, exposições, feiras e grandes musicais. Atualizado em ${fmtShort(data.updated)}/${data.updated.slice(0,4)}, toda semana aos domingos.`;
+    render();
+  })
+  .catch(() => { loaded = true; $("listView").innerHTML = `<div class="status">Não consegui carregar a agenda agora. Tente recarregar a página em alguns minutos.</div>`; $("listView").hidden = false; });
+}
+</script>
+</body>
+</html>
