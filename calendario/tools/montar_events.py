@@ -10,7 +10,7 @@ dump.json pode ser:
   - ou um arquivo com um documento JSON por linha (formato do db_list).
 
 O script:
-  - mantém só categorias culturais (sem jogos, livros e cinema, que ficam na aba Lançamentos do painel);
+  - mantém só eventos (shows, teatro, exposições, feiras); estreias de anime, mangá, jogos, livros e cinema ficam de fora;
   - tira campos pessoais (starred, gcalId, inCalendar, addedOn, radar);
   - descarta o que terminou há mais de 30 dias;
   - ordena por data e grava {"updated": "AAAA-MM-DD", "events": [...]}.
@@ -20,7 +20,7 @@ import re
 import sys
 from datetime import date, timedelta
 
-CATEGORIAS = {"show", "teatro", "exposicao", "feira", "anime", "manga"}
+CATEGORIAS = {"show", "teatro", "exposicao", "feira"}
 CAMPOS = ["title", "date", "endDate", "time", "category", "venue", "neighborhood", "price", "url", "note", "status"]
 STATUS_OK = {"esgotando", "cancelado", "adiado", "ultimos", "boato"}
 DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
