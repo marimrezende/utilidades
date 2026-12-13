@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-06",
+"updated": "2026-12-13",
 "events": [
 {
 "id": "2026-08-24-gil-andar-com-fe",
@@ -90,18 +90,6 @@
 "status": "ultimos"
 },
 {
-"id": "2026-11-01-casacor-rio",
-"title": "CASACOR Rio (35 anos)",
-"date": "2026-11-01",
-"endDate": "2026-11-08",
-"category": "exposicao",
-"venue": "Edifício Aliança da Bahia",
-"neighborhood": "Centro",
-"price": "R$120 (meia R$60)",
-"note": "Ter a dom, 12h–20h",
-"status": "ultimos"
-},
-{
 "id": "2026-11-01-caminhos-de-ferro-museu-republica",
 "title": "Caminhos de ferro – Memórias da madeira",
 "date": "2026-11-01",
@@ -137,18 +125,6 @@
 "note": "Ter a sáb, 12h–19h"
 },
 {
-"id": "2026-11-01-filho-da-margem",
-"title": "Filho da Margem (dança)",
-"date": "2026-11-01",
-"endDate": "2026-11-08",
-"category": "teatro",
-"venue": "Sesc Copacabana",
-"neighborhood": "Copacabana",
-"price": "preço no local",
-"note": "Últimos dias",
-"status": "ultimos"
-},
-{
 "id": "2026-11-01-premio-pipa-2026",
 "title": "Prêmio PIPA 2026",
 "date": "2026-11-01",
@@ -180,18 +156,6 @@
 "price": "preço no local"
 },
 {
-"id": "2026-11-05-bossa-nova-sessions",
-"title": "Bossa Nova Sessions (Biglione / Aleska Chediak)",
-"date": "2026-11-05",
-"endDate": "2026-11-06",
-"category": "show",
-"venue": "Teatro Café Pequeno",
-"neighborhood": "Leblon",
-"price": "preço no local",
-"url": "https://www.eventim.com.br/city/rio-de-janeiro-1672/",
-"note": "Tributo a Tom Jobim e trio"
-},
-{
 "id": "2026-11-05-dora-theo",
 "title": "Dora Theo",
 "date": "2026-11-05",
@@ -215,19 +179,6 @@
 "price": "consultar",
 "url": "https://diariodorio.com/agenda/2026/10/31/gente-do-rio-dan-stulbach-volta-aos-palcos-do-rio-thiago-martins-na-proxima-novela-das-19h-da-globo-outras-novidades.html",
 "note": "Qui a dom"
-},
-{
-"id": "2026-11-05-titanique",
-"title": "Titaníque — comédia com hits de Céline Dion",
-"date": "2026-11-05",
-"endDate": "2026-11-07",
-"category": "teatro",
-"venue": "Teatro Claro Mais RJ",
-"neighborhood": "Copacabana",
-"price": "Uhuu",
-"url": "https://uhuu.com/v/teatroclarorio-256",
-"note": "Musical · temporada curta",
-"status": "ultimos"
 },
 {
 "id": "2026-11-05-cordelia-brasil",
@@ -279,16 +230,6 @@
 "url": "https://brasilemfolhas.com.br/2026/11/festivais-de-gastronomia-oferecem-menus-a-precos-fixos-no-rio/"
 },
 {
-"id": "2026-11-06-festival-fado",
-"title": "Festival Fado: Sara Correia e Camané",
-"date": "2026-11-06",
-"time": "21h00",
-"category": "show",
-"venue": "Vivo Rio",
-"neighborhood": "Flamengo",
-"price": "preço no local"
-},
-{
 "id": "2026-11-07-bluey-live",
 "title": "Bluey Live on Stage",
 "date": "2026-11-07",
@@ -297,27 +238,6 @@
 "venue": "Teatro Multiplan (VillageMall)",
 "neighborhood": "Barra da Tijuca",
 "price": "a partir de R$25"
-},
-{
-"id": "2026-11-07-gastronomia-sem-fronteiras",
-"title": "Festival Gastronomia Sem Fronteiras",
-"date": "2026-11-07",
-"endDate": "2026-11-08",
-"category": "feira",
-"venue": "Rooftop Fashion Mall",
-"neighborhood": "São Conrado",
-"price": "ingresso via Ingresse",
-"url": "https://www.ingresse.com/gastronomia-sem-fronteiras-2026/",
-"note": "Também em 08/11"
-},
-{
-"id": "2026-11-07-lagum",
-"title": "Lagum — 10 anos de estreia",
-"date": "2026-11-07",
-"category": "show",
-"venue": "Qualistage",
-"neighborhood": "Barra da Tijuca",
-"price": "preço no local"
 },
 {
 "id": "2026-11-07-meme-ccbb",
@@ -344,36 +264,6 @@
 "note": "Sáb 21h, dom 16h"
 },
 {
-"id": "2026-11-08-ivan-lins-mpbjazz",
-"title": "Ivan Lins com MPBJazz Orquestra",
-"date": "2026-11-08",
-"time": "18h00",
-"category": "show",
-"venue": "Theatro Municipal",
-"neighborhood": "Centro",
-"price": "a partir de R$90"
-},
-{
-"id": "2026-11-08-bossa-sempre-nova",
-"title": "Bossa Sempre Nova (Menescal e Danilo Caymmi)",
-"date": "2026-11-08",
-"time": "19h30",
-"category": "show",
-"venue": "Vivo Rio",
-"neighborhood": "Flamengo",
-"price": "preço no local"
-},
-{
-"id": "2026-11-09-hayley-williams",
-"title": "Hayley Williams",
-"date": "2026-11-09",
-"category": "show",
-"venue": "Qualistage",
-"neighborhood": "Barra da Tijuca",
-"price": "pista meia R$282,50 / inteira R$565",
-"note": "Portas 18h"
-},
-{
 "id": "2026-11-09-rigoletto-meio-dia",
 "title": "Ópera do Meio-Dia: Rigoletto",
 "date": "2026-11-09",
@@ -384,40 +274,6 @@
 "neighborhood": "Centro",
 "price": "grátis",
 "note": "Dias 9, 10, 25 e 26/11"
-},
-{
-"id": "2026-11-10-sebrae-rio-summit",
-"title": "Sebrae Rio Summit 2026",
-"date": "2026-11-10",
-"endDate": "2026-11-12",
-"category": "feira",
-"venue": "Riocentro",
-"neighborhood": "Barra da Tijuca",
-"price": "consultar",
-"note": "Evento de negócios"
-},
-{
-"id": "2026-11-10-city-of-god-sinfonica",
-"title": "Cidade de Deus com trilha ao vivo (Petrobras Sinfônica)",
-"date": "2026-11-10",
-"endDate": "2026-11-11",
-"time": "20h00",
-"category": "show",
-"venue": "Teatro Riachuelo",
-"neighborhood": "Centro",
-"price": "preço no local",
-"note": "Temporada curta: 10 e 11/11"
-},
-{
-"id": "2026-11-11-phil-collins-tributo",
-"title": "Phil Collins In Concert Tributo",
-"date": "2026-11-11",
-"category": "show",
-"venue": "Teatro Claro Mais RJ",
-"neighborhood": "Copacabana",
-"price": "Uhuu",
-"url": "https://uhuu.com/v/teatroclarorio-256",
-"note": "Tributo"
 },
 {
 "id": "2026-11-12-andrea-hygino-mam",
@@ -1644,6 +1500,53 @@
 "note": "Projeções diárias 18h45–21h45; coral na abertura em 09/12"
 },
 {
+"id": "2026-12-10-berlin-kabarett",
+"title": "Berlin Kabarett",
+"date": "2026-12-10",
+"endDate": "2027-01-31",
+"category": "teatro",
+"venue": "Armazém da Utopia",
+"neighborhood": "Zona Portuária",
+"price": "R$ 60 (meia R$ 30)",
+"url": "https://www.correiodamanha.com.br/cultura/sextou/2026/12/340533-sextou-um-rio-de-opcoes-de-lazer.html",
+"note": "Sex a dom, 20h"
+},
+{
+"id": "2026-12-10-margaridas-poeira",
+"title": "Margaridas",
+"date": "2026-12-10",
+"endDate": "2026-12-16",
+"category": "teatro",
+"venue": "Teatro Poeira",
+"neighborhood": "Botafogo",
+"price": "R$ 80 (meia R$ 40)",
+"url": "https://www.correiodamanha.com.br/cultura/sextou/2026/12/340533-sextou-um-rio-de-opcoes-de-lazer.html",
+"note": "Ter e qua, 20h",
+"status": "ultimos"
+},
+{
+"id": "2026-12-10-o-nariz-glauce-rocha",
+"title": "O Nariz (estreia)",
+"date": "2026-12-10",
+"category": "teatro",
+"venue": "Teatro Glauce Rocha",
+"neighborhood": "Centro",
+"price": "R$ 40",
+"url": "https://brasilemfolhas.com.br/2026/12/rio-de-janeiro-tem-agenda-cultural-gratuita-e-estreias-de-teatro/"
+},
+{
+"id": "2026-12-10-o-que-meu-peito-carrega-poeira",
+"title": "O Que Meu Peito Carrega Sobre Mim",
+"date": "2026-12-10",
+"endDate": "2026-12-20",
+"category": "teatro",
+"venue": "Teatro Poeira",
+"neighborhood": "Botafogo",
+"price": "R$ 100 (meia R$ 50)",
+"url": "https://www.correiodamanha.com.br/cultura/sextou/2026/12/340533-sextou-um-rio-de-opcoes-de-lazer.html",
+"note": "Qui e sex, 20h"
+},
+{
 "id": "2026-12-10-quebra-nozes-municipal",
 "title": "O Quebra-Nozes — Balé do Theatro Municipal",
 "date": "2026-12-10",
@@ -1657,6 +1560,19 @@
 "status": "esgotando"
 },
 {
+"id": "2026-12-10-on-your-feet-sp",
+"title": "On Your Feet! – O Musical da Gloria Estefan",
+"date": "2026-12-10",
+"endDate": "2026-12-20",
+"category": "teatro",
+"venue": "Teatro Claro Mais SP",
+"neighborhood": "São Paulo",
+"price": "R$ 25–220",
+"url": "https://uhuu.com/evento/sp/sao-paulo/on-your-feet-o-musical-da-gloria-estefan-16378",
+"note": "Musical · Últimas semanas",
+"status": "ultimos"
+},
+{
 "id": "2026-12-10-the-game-awards-2026",
 "title": "The Game Awards 2026",
 "date": "2026-12-10",
@@ -1665,6 +1581,19 @@
 "price": "grátis (transmissão)",
 "url": "https://thegameawards.com",
 "note": "Horário e transmissão ainda a definir"
+},
+{
+"id": "2026-12-10-auto-de-natal-ta-na-rua",
+"title": "Auto de Natal do Grupo Tá Na Rua",
+"date": "2026-12-10",
+"endDate": "2026-12-12",
+"time": "16h00",
+"category": "teatro",
+"venue": "Praça Floriano e Praça Cardeal Câmara",
+"neighborhood": "Centro / Lapa",
+"price": "Grátis",
+"url": "https://brasilemfolhas.com.br/2026/12/espetaculos-de-danca-e-musicais-dominam-palcos-do-rio/",
+"note": "Teatro de rua, 16h"
 },
 {
 "id": "2026-12-11-90s-festival",
@@ -1689,6 +1618,53 @@
 "url": "https://roaminrio.com/pt/eventos/"
 },
 {
+"id": "2026-12-11-noite-da-floresta-ney",
+"title": "Noite da Floresta: cabaré ao som de Ney",
+"date": "2026-12-11",
+"endDate": "2026-12-12",
+"category": "teatro",
+"venue": "Teatro Cesgranrio",
+"neighborhood": "Glória",
+"price": "Consultar",
+"url": "https://brasilemfolhas.com.br/2026/12/espetaculos-de-danca-e-musicais-dominam-palcos-do-rio/",
+"note": "Só duas sessões",
+"status": "ultimos"
+},
+{
+"id": "2026-12-11-pedro-luis-mis",
+"title": "Pedro Luís: aula-show de samba",
+"date": "2026-12-11",
+"category": "show",
+"venue": "MIS (calçada)",
+"neighborhood": "Copacabana",
+"price": "Grátis",
+"url": "https://diariodorio.com/cultura/2026/11/30/museu-da-imagem-e-do-som-em-copacabana-recebe-primeira-programacao-cultural-com-shows-oficinas-e-atracoes-infantis.html",
+"note": "Programação TEM do novo MIS"
+},
+{
+"id": "2026-12-11-paulinho-moska-marina",
+"title": "Paulinho Moska (SSL Gold Cup)",
+"date": "2026-12-11",
+"time": "21h00",
+"category": "show",
+"venue": "AXIA Marina da Glória",
+"neighborhood": "Glória",
+"price": "Grátis (retirada online)",
+"url": "https://www.bilheteriadigital.com",
+"note": "Show gratuito da etapa da SSL Gold Cup; retirar ingresso"
+},
+{
+"id": "2026-12-12-carol-biazin-fundicao",
+"title": "Carol Biazin",
+"date": "2026-12-12",
+"category": "show",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br",
+"note": "Estreia no palco Arena"
+},
+{
 "id": "2026-12-12-henrique-juliano",
 "title": "Henrique & Juliano: Manifesto Musical",
 "date": "2026-12-12",
@@ -1707,6 +1683,16 @@
 "neighborhood": "Barra da Tijuca",
 "price": "consultar",
 "url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026"
+},
+{
+"id": "2026-12-12-opes-fundicao",
+"title": "Orquestra Petrobras Sinfônica",
+"date": "2026-12-12",
+"category": "show",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br"
 },
 {
 "id": "2026-12-12-tem-mis-copacabana",
@@ -1743,6 +1729,29 @@
 "url": "https://www.eventim.com.br/city/rio-de-janeiro-1672/"
 },
 {
+"id": "2026-12-12-monobloco-marina",
+"title": "Monobloco (SSL Gold Cup)",
+"date": "2026-12-12",
+"time": "21h00",
+"category": "show",
+"venue": "AXIA Marina da Glória",
+"neighborhood": "Glória",
+"price": "Grátis (retirada online)",
+"url": "https://www.bilheteriadigital.com",
+"note": "Show gratuito da etapa da SSL Gold Cup"
+},
+{
+"id": "2026-12-13-ceu-na-terra-ensaio",
+"title": "Ensaio aberto do Céu na Terra",
+"date": "2026-12-13",
+"category": "feira",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br",
+"note": "Ensaio de bloco"
+},
+{
 "id": "2026-12-13-opes-sala-cecilia",
 "title": "Orquestra Petrobras Sinfônica",
 "date": "2026-12-13",
@@ -1762,6 +1771,60 @@
 "price": "consultar",
 "url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026",
 "note": "Thrash/death metal"
+},
+{
+"id": "2026-12-13-samuel-rosa-toni-garrido-marina",
+"title": "Samuel Rosa + Toni Garrido (SSL Gold Cup)",
+"date": "2026-12-13",
+"time": "16h00",
+"category": "show",
+"venue": "AXIA Marina da Glória",
+"neighborhood": "Glória",
+"price": "Grátis (retirada online)",
+"url": "https://www.bilheteriadigital.com/ssl-world-cup-i-domingo-samuel-rosa-e-toni-garrido-13-de-dezembro",
+"note": "Portões a partir das 16h; 16 anos"
+},
+{
+"id": "2026-12-14-gala-de-etoiles-cda",
+"title": "Gala de Étoiles (Cia. de Ballet CDA)",
+"date": "2026-12-14",
+"category": "teatro",
+"venue": "Cidade das Artes",
+"neighborhood": "Barra da Tijuca",
+"price": "Consultar",
+"url": "https://brasilemfolhas.com.br/2026/12/rio-de-janeiro-tem-agenda-cultural-gratuita-e-estreias-de-teatro/",
+"note": "Balé"
+},
+{
+"id": "2026-12-15-pastoril-natal-fundicao",
+"title": "Pastoril de Natal",
+"date": "2026-12-15",
+"category": "feira",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br"
+},
+{
+"id": "2026-12-15-sandra-pera-gonzaguinha",
+"title": "Sandra Pêra canta Gonzaguinha",
+"date": "2026-12-15",
+"category": "show",
+"venue": "Teatro Municipal Ipanema Rubens Corrêa",
+"neighborhood": "Ipanema",
+"price": "R$ 100",
+"url": "https://brasilemfolhas.com.br/2026/12/rio-de-janeiro-tem-agenda-cultural-gratuita-e-estreias-de-teatro/"
+},
+{
+"id": "2026-12-17-pais-brasa-planeta-fogo",
+"title": "País Brasa, Planeta Fogo",
+"date": "2026-12-17",
+"category": "exposicao",
+"venue": "Museu do Amanhã",
+"neighborhood": "Praça Mauá",
+"price": "Grátis na abertura",
+"url": "https://diariodorio.com/agenda/2026/12/07/museu-do-amanha-completa-11-anos-com-programacao-gratuita-e-nova-exposicao.html",
+"note": "Nova exposição; abertura 17/12 com entrada gratuita"
 },
 {
 "id": "2026-12-17-junta-local-natal-ccbb",
@@ -1786,6 +1849,17 @@
 "url": "https://roaminrio.com/pt/eventos/"
 },
 {
+"id": "2026-12-18-marimello-fundicao",
+"title": "Marimello + Mariroots “Só Pedrada!”",
+"date": "2026-12-18",
+"category": "show",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br",
+"note": "Forró"
+},
+{
 "id": "2026-12-18-matanza-ritual-fest",
 "title": "Matanza Ritual Fest (+ Catiça, Gangrena Vodu)",
 "date": "2026-12-18",
@@ -1795,6 +1869,36 @@
 "neighborhood": "Lapa",
 "price": "Eventim",
 "url": "https://www.rockonboard.com.br/2026/12/agenda-shows-metal-hardcore-rio-de-janeiro-dezembro-2026.html"
+},
+{
+"id": "2026-12-19-cone-crew-fundicao",
+"title": "Cone Crew Diretoria: 20 anos",
+"date": "2026-12-19",
+"category": "show",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br"
+},
+{
+"id": "2026-12-19-di-ferrero-qualistage",
+"title": "Di Ferrero",
+"date": "2026-12-19",
+"category": "show",
+"venue": "Qualistage",
+"neighborhood": "Barra da Tijuca",
+"price": "Consultar",
+"url": "https://www.ticketmaster.com.br"
+},
+{
+"id": "2026-12-19-dina-summer-democraticos",
+"title": "Dina Summer + Local Suicide",
+"date": "2026-12-19",
+"category": "show",
+"venue": "Clube dos Democráticos",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026"
 },
 {
 "id": "2026-12-19-festa-ploc",
@@ -1840,6 +1944,17 @@
 "url": "https://www.eventim.com.br/city/rio-de-janeiro-1672/"
 },
 {
+"id": "2026-12-20-awure-veste-branco",
+"title": "Awurê veste branco",
+"date": "2026-12-20",
+"category": "feira",
+"venue": "Fundição Progresso",
+"neighborhood": "Lapa",
+"price": "Consultar",
+"url": "https://fundicaoprogresso.com.br",
+"note": "Música, cultura afro-brasileira e gastronomia"
+},
+{
 "id": "2026-12-20-djavaneio",
 "title": "Djavaneio + Divino Maravilhoso",
 "date": "2026-12-20",
@@ -1848,6 +1963,38 @@
 "neighborhood": "Gávea",
 "price": "consultar",
 "url": "https://roaminrio.com/pt/eventos/"
+},
+{
+"id": "2026-12-20-natal-do-bita-vivo-rio",
+"title": "Natal do Bita com a Orquestra Petrobras Sinfônica",
+"date": "2026-12-20",
+"category": "show",
+"venue": "Vivo Rio",
+"neighborhood": "Flamengo",
+"price": "Consultar",
+"url": "https://www.ticket360.com.br/locais/vivo-rio"
+},
+{
+"id": "2026-12-20-rodrigo-teaser-qualistage",
+"title": "Rodrigo Teaser (tributo a Michael Jackson)",
+"date": "2026-12-20",
+"category": "show",
+"venue": "Qualistage",
+"neighborhood": "Barra da Tijuca",
+"price": "Consultar",
+"url": "https://www.ticketmaster.com.br"
+},
+{
+"id": "2026-12-20-xuxa-maracana",
+"title": "Xuxa: O Último Voo da Nave",
+"date": "2026-12-20",
+"category": "show",
+"venue": "Maracanã",
+"neighborhood": "Maracanã",
+"price": "R$ 97,50–695 (esgotado)",
+"url": "https://www.eventim.com.br",
+"note": "Esgotado; data extra 13/11/2027 à venda",
+"status": "esgotando"
 },
 {
 "id": "2026-12-23-quebra-nozes-multiplan",
@@ -1859,6 +2006,83 @@
 "neighborhood": "Barra da Tijuca",
 "price": "consultar",
 "url": "https://roaminrio.com/pt/eventos/"
+},
+{
+"id": "2026-12-26-encontro-natal-copacabana",
+"title": "Encontro de Natal: Zeca Pagodinho, Alcione e Jorge Aragão",
+"date": "2026-12-26",
+"time": "19h30",
+"category": "show",
+"venue": "Praia de Copacabana (Palco Rio)",
+"neighborhood": "Copacabana",
+"price": "Grátis",
+"url": "https://riotur.rio/evento-calendario/encontro-de-natal-com-zeca-pagodinho-alcione-e-jorge-aragao-na-praia-de-copacabana/",
+"note": "Programação a partir das 17h; show às 19h30"
+},
+{
+"id": "2026-12-28-undr-rio",
+"title": "UNDR Rio 2026 (Cat Dealers)",
+"date": "2026-12-28",
+"category": "show",
+"venue": "Marina da Glória",
+"neighborhood": "Glória",
+"price": "Consultar",
+"url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026",
+"note": "Festival eletrônico"
+},
+{
+"id": "2026-12-29-artbat-mam",
+"title": "Artbat",
+"date": "2026-12-29",
+"category": "show",
+"venue": "MAM Rio",
+"neighborhood": "Aterro do Flamengo",
+"price": "Consultar",
+"url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026"
+},
+{
+"id": "2026-12-30-alok-museu-do-amanha",
+"title": "Alok",
+"date": "2026-12-30",
+"category": "show",
+"venue": "Museu do Amanhã",
+"neighborhood": "Praça Mauá",
+"price": "Consultar",
+"url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026"
+},
+{
+"id": "2026-12-31-reveillon-copacabana",
+"title": "Réveillon Copacabana: Djavan, Simone Mendes, Gilsons e mais",
+"date": "2026-12-31",
+"category": "show",
+"venue": "Praia de Copacabana",
+"neighborhood": "Copacabana",
+"price": "Grátis",
+"url": "https://riotur.rio/evento-calendario/rio-reveillon-2027-palco-rio/",
+"note": "Palco Rio + Palco Brasilidades; fogos em 19 balsas e drones"
+},
+{
+"id": "2026-12-31-reveillon-maravilha-mam",
+"title": "Réveillon Maravilha (Belo)",
+"date": "2026-12-31",
+"category": "show",
+"venue": "MAM Rio",
+"neighborhood": "Aterro do Flamengo",
+"price": "Consultar",
+"url": "https://www.songkick.com/metro-areas/27232-brazil-rio-de-janeiro/december-2026",
+"note": "Festa paga"
+},
+{
+"id": "2027-01-07-neguinho-beija-flor-musical-sp",
+"title": "O Neguinho da Beija-Flor Musical",
+"date": "2027-01-07",
+"endDate": "2027-01-31",
+"category": "teatro",
+"venue": "Teatro Claro Mais SP",
+"neighborhood": "São Paulo",
+"price": "A partir de R$ 15",
+"url": "https://uhuu.com/v/teatroclarosp-257",
+"note": "Musical · Biomusical, temporada curta"
 },
 {
 "id": "2027-01-14-feliz-ano-velho-musical-rio",
@@ -1929,6 +2153,18 @@
 "price": "não divulgado",
 "url": "https://www.sympla.com.br",
 "note": "Musical · curtíssima temporada; abertura de vendas não divulgada"
+},
+{
+"id": "2027-05-22-victor-ou-victoria-sp",
+"title": "Victor ou Victoria – O Musical",
+"date": "2027-05-22",
+"endDate": "2027-06-20",
+"category": "teatro",
+"venue": "Teatro Bradesco",
+"neighborhood": "São Paulo",
+"price": "A partir de R$ 50",
+"url": "https://uhuu.com/evento/sp/sao-paulo/victor-ou-victoria-o-musical-17196",
+"note": "Musical · Möeller & Botelho, com Miguel Falabella; vendas abertas"
 }
 ]
 }
